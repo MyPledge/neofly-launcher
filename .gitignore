@@ -1,0 +1,9 @@
+.vs/
+.idea/
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+neofly-launcher.config
+neofly-launcher.config.*.tmp
