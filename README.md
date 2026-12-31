@@ -4,7 +4,7 @@ A Windows launcher for NeoFly that sets the default Windows Forms font before th
 
 ## Quick start
 
-1. Close NeoFly. Place `neofly-launcher.exe` in a folder where you can create files. Keep the accompanying `.exe.config` file with it if your build produced one.
+1. Close NeoFly. Download the Windows ZIP from [Releases](https://github.com/MyPledge/neofly-launcher/releases/latest). Extract all files into a writable local folder, for example `%LOCALAPPDATA%\Programs\neofly-launcher`. Keep the executable and its `.exe.config` together.
 2. Run `neofly-launcher.exe`. The launcher creates **`neofly-launcher.config` beside itself** before it checks the NeoFly path. If the defaults match your installation, NeoFly starts immediately.
 3. If the launcher cannot find NeoFly, open `neofly-launcher.config` in a text editor. Change `ExecutablePath` to the full path of your NeoFly executable, save the file, and run the launcher again.
 4. Open **Jobs**. Check the bottom of the aircraft cards and the lower-right corner of the job details panel. NeoFly may show an information icon in place of the Add Job button when the selected aircraft cannot take the job.
@@ -70,6 +70,7 @@ The build output is in `src\neofly-launcher\bin\Release\net472\`. The editable s
 
 ## Troubleshooting
 
+- **Windows blocks a file (0x80131515).** Windows can classify a folder or a downloaded file as remote even when its path starts with a local drive letter. Check the file path shown in the error. Verify that the ZIP came from this repository, then extract it to a local folder that Windows trusts. If the file is still blocked, check its Windows Properties or ask your administrator. The launcher leaves the .NET trust policy unchanged.
 - **Settings file cannot be created.** Put the launcher in a writable folder and point `ExecutablePath` to the installed copy of NeoFly.
 - **Invalid XML or missing setting.** The launcher leaves the file intact. Correct the indicated setting or rename the file to generate a fresh copy.
 - **Font unavailable or text still clipped.** Confirm the font is installed and try the default family, size, and style. Controls with their own explicit fonts may be unaffected.

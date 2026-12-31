@@ -1,5 +1,6 @@
 using System;
 using System.Configuration;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -32,6 +33,17 @@ namespace NeoFlyLauncher
             }
             catch (Exception error)
             {
+                // GetBaseException alone drops the path from the outer FileLoadException.
+                for (Exception cause = error; cause != null; cause = cause.InnerException)
+                {
+                    if (cause is FileLoadException failure && failure.HResult == unchecked((int)0x80131515))
+                        return Notify("Windows blocked .NET from loading a file (0x80131515).\r\n\r\n" +
+                            failure.FileName + "\r\n\r\n" +
+                            "Check that the file is from a trusted source. Extract the launcher ZIP " +
+                            "to a writable local folder, then run it from there. If Windows still " +
+                            "blocks the file, check its Properties or contact your administrator.");
+                }
+
                 return Notify("Could not start NeoFly.\r\n" + error.GetBaseException().Message);
             }
         }
